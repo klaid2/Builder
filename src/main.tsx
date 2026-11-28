@@ -18,7 +18,7 @@ const opps=[
 ];
 
 function App(){
- const[user,setUser]=useState<User|null>(null),[screen,setScreen]=useState<Screen>("home"),[selected,setSelected]=useState<any>(),[q,setQ]=useState(""),[toast,setToast]=useState(""),[menu,setMenu]=useState(false),[previous,setPrevious]=useState<Screen>("home");
+const[user,setUser]=useState<User|null>(null),[screen,setScreen]=useState<Screen>("home"),[selected,setSelected]=useState<any>(),[q,setQ]=useState(""),[toast,setToast]=useState(""),[menu,setMenu]=useState(false),[previous,setPrevious]=useState<Screen>("home");
  const[previous,setPrevious]=useState<Screen>("home");
  useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setUser(data.session?.user??null));const{x}=sb.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>x.subscription.unsubscribe()},[]);
  const note=(x:string)=>
