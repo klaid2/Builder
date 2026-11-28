@@ -16,13 +16,17 @@ const opps=[
 {id:"o1",title:"Need a graphic designer for restaurant branding",creator:"Kola Ventures",skills:["Branding","Graphic Design"],location:"Lagos / Remote",budget:"₦150k–₦250k"},
 {id:"o2",title:"Frontend developer for MVP build",creator:"Startup Team",skills:["React","TypeScript"],location:"Remote",budget:"₦300k–₦500k"}
 ];
-
 function App(){
 const[user,setUser]=useState<User|null>(null),[screen,setScreen]=useState<Screen>("home"),[selected,setSelected]=useState<any>(),[q,setQ]=useState(""),[toast,setToast]=useState(""),[menu,setMenu]=useState(false),[previous,setPrevious]=useState<Screen>("home");
  const[previous,setPrevious]=useState<Screen>("home");
  useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setUser(data.session?.user??null));const{x}=sb.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>x.subscription.unsubscribe()},[]);
 const note=(x:string)=>{setToast(x);setTimeout(()=>setToast(""),2400)};
 const go=(x:Screen)=>{
+ if(x==="project")setPrevious(screen);
+ setScreen(x);
+ setMenu(false);
+};
+ const go=(x:Screen)=>{
  if(x==="project")setPrevious(screen);
  setScreen(x);
  setMenu(false);
