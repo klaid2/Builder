@@ -31,7 +31,7 @@ const go=(x:Screen)=>{
  setScreen(x);
  setMenu(false);
 };
-
+ 
  const go=(x:Screen)=>{
   if(x!=="project")setPrevious(screen);
   setScreen(x)
