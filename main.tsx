@@ -18,9 +18,17 @@ const opps=[
 ];
 
 function App(){
- const[user,setUser]=useState<User|null>(null),[screen,setScreen]=useState<Screen>("home"),[selected,setSelected]=useState<any>(),[q,setQ]=useState(""),[toast,setToast]=useState(""),[menu,setMenu]=useState(false);
- useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setUser(data.session?.user??null));const{x}=sb.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>x.subscription.unsubscribe()},[]);
- const note=(x:string)=>{setToast(x);setTimeout(()=>setToast(""),2400)},go=(x:Screen)=>{setScreen(x);setMenu(false)};
+ const note=(x:string)=>{
+setToast(x);
+setTimeout(()=>setToast(""),2400);
+};
+const go=(x:Screen)=>{
+if(x==="project")setPrevious(screen);
+setScreen(x);
+setMenu(false);
+};
+ if(!user)return <Auth onUser={setUser} note={note}/>;
+ return <div className="app">
  if(!user)return <Auth onUser={setUser} note={note}/>;
  return <div className="app">
   <header><button className="brand" onClick={()=>go("home")}><b>B</b> Builder</button><div className="search"><Search size={17}/><input value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go("discover")} placeholder="Search Builders, skills or projects"/></div><div className="actions"><button onClick={()=>go("notifications")}><Bell/></button><button onClick={()=>go("messages")}><MessageCircle/></button><button className="avatar" onClick={()=>go("profile")}>{(user.email?.[0]||"B").toUpperCase()}</button><button className="hamb" onClick={()=>setMenu(!menu)}><Menu/></button></div></header>
