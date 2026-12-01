@@ -3,6 +3,12 @@
 
 
 /* Builder mobile navigation - corrected layout */
+/* Prevent horizontal overflow on mobile */
+html, body, #root, .app {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
 @media (max-width: 850px) {
   .bottom {
     position: fixed;
